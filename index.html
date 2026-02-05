@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journalism Lecture Tracker</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 10px; }
+h2 { background: #003366; color: white; padding: 10px; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+th, td { border: 1px solid #999; padding: 6px; text-align: center; }
+select { width: 100%; }
+.status { font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<h2>Journalism HEXCO – Lecture Tracking (16 Weeks)</h2>
+
+<label><strong>Week:</strong></label>
+<select id="week"></select>
+
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Module</th>
+<th>Lecturer</th>
+<th>Time</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="schedule"></tbody>
+</table>
+
+<script>
+const weeks = 16;
+const scheduleData = [
+  ["Monday","Indigenous / Foreign Languages","Mr Ndlovu","08:00-10:00"],
+  ["Monday","Media Law and Ethics","Mr Ndlovu","10:00-12:00"],
+  ["Monday","Chapel","Mr Nohumba","13:00-14:00"],
+
+  ["Tuesday","News Gathering","Mr Nyangu","10:00-12:00"],
+  ["Tuesday","Press Club","Mr Sandi","12:00-14:00"],
+
+  ["Wednesday","National Studies","Mr Makaripe","10:00-12:00"],
+  ["Wednesday","Photo Journalism","Mr Sauti","12:00-14:00"],
+
+  ["Thursday","ICT in Journalism","Mr Nyangu","08:00-10:00"],
+
+  ["Friday","English for Mass Communication","—","09:00-11:00"],
+
+  ["Evening Monday","National Studies","Mr Makaripe","17:00-19:00"],
+  ["Evening Tuesday","News Gathering","Mr Nyangu","17:00-19:00"],
+  ["Evening Wednesday","Photo Journalism","Mr Sauti","17:00-19:00"],
+  ["Evening Thursday","English for Mass Communication","—","17:00-19:00"],
+  ["Evening Friday","ICT in Journalism","Mr Nyangu","17:00-19:00"],
+
+  ["Saturday","Media Law and Ethics","Mr Ndlovu","08:00-10:00"],
+  ["Saturday","Indigenous / Foreign Languages","Mr Ndlovu","10:00-12:00"]
+];
+
+const weekSelect = document.getElementById("week");
+for(let i=1;i<=weeks;i++){
+  let opt=document.createElement("option");
+  opt.value=i; opt.text="Week "+i;
+  weekSelect.appendChild(opt);
+}
+
+const tbody=document.getElementById("schedule");
+
+function loadTable(){
+  tbody.innerHTML="";
+  const week=weekSelect.value;
+  scheduleData.forEach((row,i)=>{
+    const key=`w${week}_${i}`;
+    const saved=localStorage.getItem(key)||"";
+    tbody.innerHTML+=`
+      <tr>
+        <td>${row[0]}</td>
+        <td>${row[1]}</td>
+        <td>${row[2]}</td>
+        <td>${row[3]}</td>
+        <td>
+          <select onchange="saveStatus('${key}',this.value)">
+            <option value="">--</option>
+            <option value="Present" ${saved=="Present"?"selected":""}>Present</option>
+            <option value="Absent" ${saved=="Absent"?"selected":""}>Absent</option>
+            <option value="Make-Up" ${saved=="Make-Up"?"selected":""}>Make-Up</option>
+          </select>
+        </td>
+      </tr>`;
+  });
+}
+
+function saveStatus(key,val){
+  localStorage.setItem(key,val);
+}
+
+weekSelect.onchange=loadTable;
+loadTable();
+</script>
+
+</body>
+</html>
